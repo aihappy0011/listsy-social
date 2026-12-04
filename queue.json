@@ -116,10 +116,12 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "posted",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "igId": "18134352475872981",
+    "postedAt": "2026-12-04T15:52:09.832Z"
   },
   {
     "id": "202612050900-gst-rule-14b",
