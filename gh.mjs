@@ -31,7 +31,7 @@ export function applyReply(q, text, issue) {
   const t = text.trim().toLowerCase();
   const pend = q.filter((p) => p.status === "pending" && p.issue === issue).sort(byTime);
   if (/^(haan|han|ha|yes|ok|approve)\b/.test(t)) {
-    pend.forEach((p) => (p.status = "approved"));
+    pend.forEach((p) => { p.status = "approved"; delete p.hold; });
     return `✅ ${pend.length} posts approved. Ab ye apne time pe khud post hongi.`;
   }
   const no = t.match(/^(nahi|no)\s+(\d+)/);
@@ -44,7 +44,7 @@ export function applyReply(q, text, issue) {
   }
   if (/^stop\b/.test(t)) {
     const live = q.filter((p) => p.status === "approved");
-    live.forEach((p) => { p.status = "pending"; delete p.issue; }); // goes back to the next review
+    live.forEach((p) => { p.status = "pending"; p.hold = true; delete p.issue; }); // hold: no auto-approve // goes back to the next review
     return `⏸ ${live.length} posts rok di. Agle review mein dobara poochunga.`;
   }
   if (/^(status|list)\b/.test(t)) {

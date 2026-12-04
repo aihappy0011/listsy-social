@@ -53,3 +53,23 @@ test("next slot: 9am / 5pm / 9pm IST, skips taken and past", () => {
   q[1].status = "approved";
   assert.equal(nextSlot(q, now), "2026-11-26T09:00");
 });
+
+import { autoApprove } from "./post.mjs";
+test("auto-approve after 10 min, never held/rejected", () => {
+  const t0 = Date.parse("2026-12-04T10:00:00Z");
+  const q = [
+    { id: "a", status: "pending" },
+    { id: "b", status: "pending", hold: true },
+    { id: "c", status: "rejected" },
+  ];
+  let r = autoApprove(q, t0, 10);
+  assert.deepEqual(r.fresh.map((p) => p.id), ["a"]);
+  r = autoApprove(q, t0 + 9 * 60000, 10);
+  assert.equal(q[0].status, "pending");
+  r = autoApprove(q, t0 + 10 * 60000, 10);
+  assert.deepEqual(r.done.map((p) => p.id), ["a"]);
+  assert.equal(q[0].status, "approved");
+  assert.equal(q[1].status, "pending");
+  assert.equal(q[2].status, "rejected");
+  assert.equal(autoApprove([{ id: "d", status: "pending", pendingSince: "2026-01-01T00:00:00Z" }], t0, 0).done.length, 0);
+});

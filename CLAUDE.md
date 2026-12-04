@@ -9,6 +9,11 @@ Owner (Hinglish bolta hai, beginner, zyada mobile pe) ka Instagram **@listsyai**
 4. Owner issue pe comment: **HAAN** (sab approve) · **NAHI 2** (#2 hatao) · **STOP** (approved roko) · **STATUS**. `gh.mjs inbox` padhta hai (sirf repo OWNER ka comment).
 5. Robot (cron 09:00 / 17:00 / 21:00 IST + hourly backup) `post.mjs` se time aayi hui `approved` post Instagram pe daalta hai (Facebook Graph API, `IG_USER_ID` = 17841452464877076). `queue.json` mein `posted` + `igId`. Fail → `failed` + alert issue.
 
+## Laptop band ho tab bhi (owner 2026-12-04: "auto-approve 10 min", "laptop na ho to bhi sab chale")
+- `post.mjs` har run pe: naya `pending` dekhte hi `pendingSince` lagata hai; 10 min baad koi jawab nahi to khud `approved` (`autoApprove`). `STOP` wali post (`hold: true`) aur `rejected` kabhi auto-approve nahi. Band karna ho: workflow mein `AUTO_APPROVE_MIN: "0"`.
+- Robot har 15 min (08:30–22:30 IST) chalta hai.
+- Discord updates (`discord.mjs`): secret `DISCORD_WEBHOOK` ho to nayi post preview, auto-approve, posted, fail, aur roz ek status + "2 din se kam posts" alert. Secret na ho to chup-chaap skip. Roz wale status ki date `robot-state.json` mein.
+
 ## queue.json item
 `{ id, at: "2026-11-25T09:00:00+05:30", type: carousel|image|reel, files: ["1.jpg",…], status: pending|approved|posted|failed|rejected, issue?, igId?, error? }`
 
