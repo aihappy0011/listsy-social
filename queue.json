@@ -85,5 +85,117 @@
     "approvedBy": "owner in Claude chat 2026-11-26",
     "igId": "18032517065915244",
     "postedAt": "2026-11-26T18:13:59.993Z"
+  },
+  {
+    "id": "202612041700-price-calculator",
+    "at": "2026-12-04T17:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612042100-cod-vs-prepaid",
+    "at": "2026-12-04T21:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612050900-gst-rule-14b",
+    "at": "2026-12-05T09:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612051700-india-post-ondc",
+    "at": "2026-12-05T17:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612052100-festive-baskets",
+    "at": "2026-12-05T21:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612060900-quick-commerce",
+    "at": "2026-12-06T09:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612061700-creative-testing",
+    "at": "2026-12-06T17:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612062100-ecommerce-rules-2027",
+    "at": "2026-12-06T21:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
   }
 ]

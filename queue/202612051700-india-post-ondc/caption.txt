@@ -1,0 +1,18 @@
+Discover hona sirf aadha safar hai — delivery bhi chahiye. 📮
+
+ONDC ek network hai, ek single shopping app nahi. India Post ki Dak Samvaad (Feb 2026) ke hisaab se ONDC-enabled buyer apps pe sellers digital pickup request bana ke India Post ko logistics partner chun sakte hain ("Click & Book").
+
+⚠️ Eligibility sab jagah nahi hai — har pincode, app, product ya seller covered nahi.
+
+Test karne se pehle 5 sawaal:
+1️⃣ Mera seller account / buyer app flow enabled hai?
+2️⃣ Pickup pincode serviceable hai?
+3️⃣ Weight/size aur rate rules kya hain?
+4️⃣ Tracking aur delivery exceptions kaise handle honge?
+5️⃣ Returns aur customer support ka kya process hai?
+
+Chhote batch se pilot karo, phir scale karo. 📦
+
+📌 Save karo • Follow @listsyai for seller playbooks
+
+#ondc #indiapost #ecommerceindia #smallbusinessindia #meeshoseller #onlineseller #logistics #shipping #sellertips #listsyai

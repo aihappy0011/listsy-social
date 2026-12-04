@@ -1,0 +1,13 @@
+COD ek payment option hai — risk ek operations metric hai. 📦
+
+Unicommerce ki India D2C Report 2026 (FY26 platform data) ke hisaab se festive quarter mein 58% COD orders wapas aaye, jabki prepaid mein ye 15% se kam tha. Ye ek platform dataset hai, poore market ka rate nahi — isliye apna khud ka data dekho.
+
+✅ RTO (deliver hi nahi hua) aur customer return (deliver hoke wapas aaya) ko alag-alag track karo
+✅ 3 levers: checkout pe prepaid incentive, pin-code ke hisaab se courier routing, dispatch se pehle address verification
+✅ Apne last 100 orders ka audit karo — guess mat karo
+
+Aapki badi problem kaunsi hai — COD RTO ya delivery ke baad returns? Comment mein batao 👇
+
+📌 Save karo • Follow @listsyai for seller playbooks
+
+#meeshoseller #cod #rto #ecommerceindia #d2cbrands #onlineseller #sellertips #logistics #smallbusinessindia #listsyai
