@@ -116,9 +116,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612050900-gst-rule-14b",
@@ -132,9 +133,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612051700-india-post-ondc",
@@ -148,9 +150,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612052100-festive-baskets",
@@ -164,9 +167,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612060900-quick-commerce",
@@ -180,9 +184,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612061700-creative-testing",
@@ -196,9 +201,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612062100-ecommerce-rules-2027",
@@ -212,9 +218,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "autoApproved": true
   },
   {
     "id": "202612070900-pre-listing-pricing",
@@ -228,9 +235,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 9,
-    "pendingSince": "2026-12-04T04:46:40.331Z"
+    "pendingSince": "2026-12-04T04:46:40.331Z",
+    "autoApproved": true
   },
   {
     "id": "202612071700-hsn-finder",
@@ -244,9 +252,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 9,
-    "pendingSince": "2026-12-04T04:46:40.331Z"
+    "pendingSince": "2026-12-04T04:46:40.331Z",
+    "autoApproved": true
   },
   {
     "id": "202612072100-product-storytelling",
@@ -260,9 +269,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 9,
-    "pendingSince": "2026-12-04T04:46:40.331Z"
+    "pendingSince": "2026-12-04T04:46:40.331Z",
+    "autoApproved": true
   },
   {
     "id": "202612080900-billing",
@@ -276,9 +286,10 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 9,
-    "pendingSince": "2026-12-04T04:46:40.331Z"
+    "pendingSince": "2026-12-04T04:46:40.331Z",
+    "autoApproved": true
   },
   {
     "id": "202612081700-14-day-trial",
@@ -292,8 +303,9 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 9,
-    "pendingSince": "2026-12-04T04:46:40.331Z"
+    "pendingSince": "2026-12-04T04:46:40.331Z",
+    "autoApproved": true
   }
 ]
