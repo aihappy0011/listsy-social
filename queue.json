@@ -213,5 +213,75 @@
     "status": "pending",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z"
+  },
+  {
+    "id": "202612070900-pre-listing-pricing",
+    "at": "2026-12-07T09:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612071700-hsn-finder",
+    "at": "2026-12-07T17:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612072100-product-storytelling",
+    "at": "2026-12-07T21:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612080900-billing",
+    "at": "2026-12-08T09:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "202612081700-14-day-trial",
+    "at": "2026-12-08T17:00:00+05:30",
+    "type": "carousel",
+    "files": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ],
+    "status": "pending"
   }
 ]
