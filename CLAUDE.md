@@ -35,3 +35,16 @@ Badlaav ke baad commit + push (main). Push = robot dobara chalega.
 
 ## Files
 `post.mjs` (poster) · `gh.mjs` (approval issue) · `add.mjs` (laptop pe queue mein daalna, `next` slot) · `DAILY.md` (laptop task steps) · `SETUP.md` · tests: `node --test`
+
+## Approved tools — har kaam mein KHUD use karo (owner 2026-12-04: "baar baar bolna na pade")
+Security check pass (`research/2026-12-04-security.md`). Owner ko pooche bina, kaam ke hisaab se khud uthao. Code chalane se pehle `DO_NOT_TRACK=1` + `HYPERFRAMES_NO_TELEMETRY=1` set karo. Cloud mein na ho to `git clone --depth 1` scratchpad mein karo (repo mein commit nahi).
+| Kaam | Tool |
+|---|---|
+| Reel/video kaatna, subtitle, 9:16, size/quality theek, IG ke liye export | `kajisho5/ffmpeg-skill` (sabse pehle) |
+| Listsy tool ka promo reel / motion | `Vincentwei1021/video-shotcraft` (Remotion) |
+| Footage edit / naya AI video | `heygen-com/hyperframes` (telemetry band) |
+| Trend research (Reddit/X/YouTube) | `mvanhorn/last30days-skill` — browser cookies wala option KABHI nahi |
+| Comment → auto DM (Instagram growth) | `diwennee/openreply` — sirf owner ke haan ke baad setup, Zernio mat jodo |
+- Har naya repo: pehle security check (install scripts, chhupa code, cookies/keys padhna, telemetry, data upload), pass ho to hi use + is table mein jodo. Fail → hatao, `research/` mein likho.
+- Mana: OpenCreator, AI-Youtube-Shorts-Generator (data bahar jaata hai), follower/like bots.
+- ChatGPT wale slides/caption ka content tab bhi khud mat badlo; ye tools editing/quality ke liye hain.
