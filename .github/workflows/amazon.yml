@@ -1,0 +1,54 @@
+# Amazon bot: har Monday saari listings check → kamzor wali ka naya content → approval issue (label "amazon").
+# Owner us issue pe HAAN likhe → listings Amazon pe update. Manual: Actions → amazon → Run workflow.
+name: amazon
+on:
+  schedule:
+    - cron: "37 4 * * 1" # Monday 10:07 IST
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "auto / inbox / optimize / apply / audit / research / status"
+        default: auto
+      arg:
+        description: "SKU (optimize/apply/audit) ya keyword (research)"
+        default: ""
+permissions:
+  contents: write
+  issues: write
+concurrency: amazon
+jobs:
+  amazon:
+    if: github.event_name != 'issue_comment' || contains(github.event.issue.labels.*.name, 'amazon')
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      LWA_CLIENT_ID: ${{ secrets.LWA_CLIENT_ID }}
+      LWA_CLIENT_SECRET: ${{ secrets.LWA_CLIENT_SECRET }}
+      LWA_REFRESH_TOKEN: ${{ secrets.LWA_REFRESH_TOKEN }}
+      SELLER_ID: ${{ secrets.SELLER_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AUTO_MIN_SCORE: "85" # isse kam score wali listings optimize hongi
+      AUTO_MAX: "5" # ek run mein max itni listings
+      AUTO_APPLY: "0" # "1" = bina approval seedha Amazon pe (recommend nahi)
+      AUTO_APLUS: "0" # "1" = apply ke saath A+ bhi submit (Brand Registry chahiye)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix amazon-bot
+      - name: Run bot
+        env:
+          CMD: ${{ github.event_name == 'issue_comment' && 'inbox' || inputs.command || 'auto' }}
+          ARG: ${{ inputs.arg }}
+        run: node amazon-bot/bot.mjs "$CMD" ${ARG:+"$ARG"}
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add amazon-bot/state.json amazon-bot/out 2>/dev/null || exit 0
+          git commit -m "amazon: update" || exit 0
+          git pull --rebase && git push

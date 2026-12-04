@@ -1,0 +1,12 @@
+{
+  "name": "listsy-amazon-bot",
+  "private": true,
+  "type": "module",
+  "description": "Amazon India listing research, audit, AI optimization and SP-API upload",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
