@@ -98,9 +98,11 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "posted",
     "issue": 8,
-    "pendingSince": "2026-12-04T04:44:39.422Z"
+    "pendingSince": "2026-12-04T04:44:39.422Z",
+    "igId": "17978680128177970",
+    "postedAt": "2026-12-04T04:52:36.995Z"
   },
   {
     "id": "202612042100-cod-vs-prepaid",
