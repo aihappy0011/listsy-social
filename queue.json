@@ -88,7 +88,7 @@
   },
   {
     "id": "202612041700-price-calculator",
-    "at": "2026-12-04T17:00:00+05:30",
+    "at": "2026-12-04T10:21:16+05:30",
     "type": "carousel",
     "files": [
       "1.jpg",
@@ -98,7 +98,7 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "pending",
+    "status": "approved",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z"
   },
