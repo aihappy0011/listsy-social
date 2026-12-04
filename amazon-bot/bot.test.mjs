@@ -104,3 +104,23 @@ test("seed + proposal markdown", () => {
   const md = proposalMarkdown({ sku: "S1", asin: "B0X", scoreBefore: 40, scoreAfter: 92, before: { title: "old" }, after: { ...good, main_keyword: "steel bottle", aplus: [{ headline: "h", body: "b", image_brief: "i" }], missing_info: [], notes: "ok" } });
   assert.match(md, /40 → 92/);
 });
+
+import { parseCommand, chunks } from "./discord.mjs";
+import { discordProposal } from "./bot.mjs";
+
+test("discord commands", () => {
+  assert.deepEqual(parseCommand("Haan"), { cmd: "haan" });
+  assert.deepEqual(parseCommand("amazon nahi SKU1"), { cmd: "nahi", arg: "SKU1" });
+  assert.deepEqual(parseCommand("optimize SKU9 750ml steel"), { cmd: "optimize", arg: "SKU9", facts: "750ml steel" });
+  assert.deepEqual(parseCommand("research steel water bottle"), { cmd: "research", arg: "steel water bottle" });
+  assert.equal(parseCommand("kal milte hain"), null);
+  assert.equal(parseCommand("nahi"), null);
+});
+
+test("discord: long text split under 2000, proposal fits", () => {
+  const parts = chunks(Array.from({ length: 100 }, (_, i) => `line ${i} `.repeat(10)).join("\n"));
+  assert.ok(parts.length > 1 && parts.every((p) => p.length <= 1900));
+  const msg = discordProposal({ sku: "S1", scoreBefore: 30, scoreAfter: 90, before: { title: "old" }, after: { ...good, main_keyword: "steel bottle", missing_info: ["size"], notes: "title mein main keyword aage" } });
+  assert.match(msg, /30 → 90/);
+  assert.ok(msg.length < 1900);
+});

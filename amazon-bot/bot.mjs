@@ -8,6 +8,7 @@
 //   node amazon-bot/bot.mjs apply <SKU> [--aplus]           approved proposal Amazon pe daalo
 //   node amazon-bot/bot.mjs auto                             saari listings: audit → kamzor wali optimize → approval issue
 //   node amazon-bot/bot.mjs inbox                            owner ke GitHub comments padho (HAAN / NAHI <SKU> / STATUS)
+//   node amazon-bot/bot.mjs discord                          owner ke Discord messages padho (haan / nahi / optimize / audit / research)
 //   node amazon-bot/bot.mjs status
 import fs from "node:fs";
 import path from "node:path";
@@ -42,9 +43,39 @@ export function seedFrom(listing) {
   return t.replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !/^\d/.test(w)).slice(0, 3).join(" ");
 }
 
-function printAudit(a) {
-  log(`\n📊 Score: ${a.score}/100 (Grade ${a.grade})${a.coverage != null ? ` · keyword coverage ${a.coverage}%` : ""}`);
-  for (const i of a.issues) log(`  ${{ error: "❌", warn: "⚠️ ", info: "💡" }[i.level]} [${i.area}] ${i.msg}`);
+export function auditText(a) {
+  return [`📊 Score: ${a.score}/100 (Grade ${a.grade})${a.coverage != null ? ` · keyword coverage ${a.coverage}%` : ""}`, ...a.issues.map((i) => `${{ error: "❌", warn: "⚠️", info: "💡" }[i.level]} [${i.area}] ${i.msg}`)].join("\n");
+}
+const printAudit = (a) => log(`\n${auditText(a)}`);
+
+// Discord ke liye chhota proposal (poora GitHub file mein)
+export function discordProposal(p) {
+  const a = p.after;
+  const repo = process.env.GITHUB_REPOSITORY, ref = process.env.GITHUB_REF_NAME || "main";
+  const link = repo ? `\n📄 Poora (description, A+): https://github.com/${repo}/blob/${ref}/amazon-bot/out/${slug(p.sku)}/proposal.md` : "";
+  return `🛒 **${p.sku}**${p.asin ? ` (${p.asin})` : ""} — score **${p.scoreBefore} → ${p.scoreAfter}**
+**Pehle:** ${p.before.title || "—"}
+**Naya title:** ${a.title}
+${a.bullets.map((b, i) => `${i + 1}. ${b.length > 160 ? b.slice(0, 157) + "…" : b}`).join("\n")}
+🔑 ${a.main_keyword} · search terms ${Buffer.byteLength(a.backend)}/${LIMITS.backendBytes} bytes
+${a.missing_info?.length ? `❓ Ye info do: ${a.missing_info.join(", ")}\n` : ""}🧠 ${a.notes}${link}`;
+}
+
+async function notify(done) {
+  const { hasDiscord, send } = await import("./discord.mjs");
+  if (hasDiscord()) {
+    for (const p of done) await send(discordProposal(p));
+    await send(`👆 ${done.length} listing ready. \`haan\` likho to Amazon pe daal dunga · \`nahi SKU\` · \`status\``);
+    const s = loadState();
+    done.forEach((p) => (s.items[p.sku].via = "discord"));
+    saveState(s);
+  } else if (process.env.GITHUB_TOKEN) {
+    const { openReview } = await import("./github.mjs");
+    const num = await openReview(done.map(proposalMarkdown), done.length);
+    const s = loadState();
+    done.forEach((p) => (s.items[p.sku].issue = num));
+    saveState(s);
+  }
 }
 
 async function sp() { return import("./spapi.mjs"); }
@@ -175,21 +206,60 @@ async function cmdAuto() {
   if (!done.length) return log("Sab listings theek hain 👍");
   if (process.env.AUTO_APPLY === "1") {
     for (const p of done) await cmdApply(p.sku, { aplus: process.env.AUTO_APLUS === "1" });
-  } else if (process.env.GITHUB_TOKEN) {
-    const { openReview } = await import("./github.mjs");
-    const num = await openReview(done.map(proposalMarkdown), done.length);
-    const s2 = loadState();
-    done.forEach((p) => (s2.items[p.sku].issue = num));
-    saveState(s2);
+  } else await notify(done);
+}
+
+// Discord se aaye owner ke commands chalao
+async function cmdDiscord() {
+  const d = await import("./discord.mjs");
+  if (!d.hasDiscord()) return log("Discord secrets set nahi — skip");
+  const st = loadState();
+  const { newest, mine } = await d.readNew(st.discordLast);
+  st.discordLast = newest;
+  saveState(st);
+  for (const m of mine) {
+    const c = d.parseCommand(m.content);
+    if (!c) continue;
+    try {
+      if (c.cmd === "help") await d.send(d.HELP);
+      else if (c.cmd === "status") await d.send(statusText());
+      else if (c.cmd === "research") {
+        await d.send(`🔑 "${c.arg}" ki research chalu…`);
+        const r = await cmdResearch(c.arg);
+        await d.send(`**${c.arg}** — top keywords (demand 0-100 · competitors · kahan):\n${r.plan.slice(0, 20).map((k, i) => `${i + 1}. ${k.kw} · ${k.demand} · ${k.comp} · ${k.place}`).join("\n") || "Kuch nahi mila"}`);
+      } else if (c.cmd === "audit") {
+        const l = await (await sp()).getListing(c.arg);
+        await d.send(`🔎 **${c.arg}**: ${l.title}\n${auditText(audit(l))}`);
+      } else if (c.cmd === "optimize") {
+        await d.send(`🧠 ${c.arg} pe kaam chalu (1-3 min)…`);
+        await notify([await cmdOptimize(c.arg, { facts: c.facts || undefined })]);
+      } else {
+        const s = loadState();
+        const pending = Object.entries(s.items).filter(([, i]) => i.status === "pending").map(([k]) => k);
+        const { decide } = await import("./github.mjs");
+        const r = decide(c.cmd === "haan" ? "haan" : `nahi ${c.arg}`, pending);
+        r.reject.forEach((sku) => (s.items[sku].status = "rejected"));
+        saveState(s);
+        const fails = [];
+        for (const sku of r.apply) {
+          try { await cmdApply(sku, { aplus: process.env.AUTO_APLUS === "1" }); }
+          catch (e) { fails.push(`${sku}: ${e.message}`); const s3 = loadState(); s3.items[sku] = { ...s3.items[sku], status: "failed", error: e.message }; saveState(s3); }
+        }
+        await d.send(r.reply + (fails.length ? `\n⚠️ Fail:\n${fails.join("\n")}` : ""));
+      }
+    } catch (e) {
+      await d.send(`❌ ${c.cmd} ${c.arg || ""}: ${e.message}`);
+    }
   }
 }
 
-function cmdStatus() {
-  const st = loadState();
-  const rows = Object.entries(st.items);
-  if (!rows.length) return log("Abhi tak koi listing optimize nahi hui.");
-  for (const [sku, i] of rows) log(`${i.status.padEnd(8)} ${sku}  score ${i.scoreBefore}→${i.scoreAfter}${i.appliedAt ? `  (live ${i.appliedAt.slice(0, 10)})` : ""}`);
+function statusText() {
+  const rows = Object.entries(loadState().items);
+  if (!rows.length) return "Abhi tak koi listing optimize nahi hui.";
+  const icon = { pending: "⏳", applied: "✅", rejected: "❌", failed: "⚠️" };
+  return rows.map(([sku, i]) => `${icon[i.status] || ""} ${i.status} · ${sku} · score ${i.scoreBefore}→${i.scoreAfter}${i.appliedAt ? ` · live ${i.appliedAt.slice(0, 10)}` : ""}`).join("\n");
 }
+const cmdStatus = () => log(statusText());
 
 export async function main(argv = process.argv.slice(2)) {
   const { pos, opt } = args(argv);
@@ -207,6 +277,7 @@ export async function main(argv = process.argv.slice(2)) {
   } else if (cmd === "optimize") await cmdOptimize(a1, opt);
   else if (cmd === "apply") await cmdApply(a1, opt);
   else if (cmd === "auto") await cmdAuto();
+  else if (cmd === "discord") await cmdDiscord();
   else if (cmd === "inbox") {
     const { inbox } = await import("./github.mjs");
     await inbox({ loadState, saveState, apply: (sku) => cmdApply(sku, { aplus: process.env.AUTO_APLUS === "1" }) });

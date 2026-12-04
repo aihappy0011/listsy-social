@@ -1,15 +1,18 @@
 # Amazon bot: har Monday saari listings check → kamzor wali ka naya content → approval issue (label "amazon").
-# Owner us issue pe HAAN likhe → listings Amazon pe update. Manual: Actions → amazon → Run workflow.
+# Discord secrets hon to proposals Discord pe aate hain, aur har 15 min robot Discord padhta hai
+# (haan / nahi SKU / optimize SKU / audit SKU / research kw / status). Nahi to GitHub issue pe HAAN.
+# Manual: Actions → amazon → Run workflow.
 name: amazon
 on:
   schedule:
-    - cron: "37 4 * * 1" # Monday 10:07 IST
+    - cron: "37 4 * * 1" # Monday 10:07 IST: saari listings check
+    - cron: "7,22,37,52 3-16 * * *" # har 15 min 08:37-22:52 IST: Discord commands padho
   issue_comment:
     types: [created]
   workflow_dispatch:
     inputs:
       command:
-        description: "auto / inbox / optimize / apply / audit / research / status"
+        description: "auto / discord / inbox / optimize / apply / audit / research / status"
         default: auto
       arg:
         description: "SKU (optimize/apply/audit) ya keyword (research)"
@@ -29,6 +32,9 @@ jobs:
       LWA_REFRESH_TOKEN: ${{ secrets.LWA_REFRESH_TOKEN }}
       SELLER_ID: ${{ secrets.SELLER_ID }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+      DISCORD_OWNER_ID: ${{ secrets.DISCORD_OWNER_ID }}
       AUTO_MIN_SCORE: "85" # isse kam score wali listings optimize hongi
       AUTO_MAX: "5" # ek run mein max itni listings
       AUTO_APPLY: "0" # "1" = bina approval seedha Amazon pe (recommend nahi)
@@ -41,7 +47,7 @@ jobs:
       - run: npm ci --prefix amazon-bot
       - name: Run bot
         env:
-          CMD: ${{ github.event_name == 'issue_comment' && 'inbox' || inputs.command || 'auto' }}
+          CMD: ${{ github.event_name == 'issue_comment' && 'inbox' || (github.event_name == 'schedule' && github.event.schedule != '37 4 * * 1') && 'discord' || inputs.command || 'auto' }}
           ARG: ${{ inputs.arg }}
         run: node amazon-bot/bot.mjs "$CMD" ${ARG:+"$ARG"}
       - name: Save

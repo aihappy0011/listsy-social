@@ -11,7 +11,30 @@ Ye bot aapki Amazon.in listings ko ek 20 saal ke Amazon expert ki tarah sambhalt
 | 🎨 **A+ content** | Text modules seedha submit (Brand Registry chahiye). Images ke liye brief deta hai |
 | 🔁 **Auto** | Har Monday saari listings check → score 85 se kam wali (max 5) optimize → GitHub issue pe aapse HAAN poochta hai |
 
-## Phone se kaise chalega
+## 💬 Discord se chalao (recommended)
+Discord channel mein bot proposals bhejega, aur aap wahin likh ke chala sakte ho (laptop band ho tab bhi):
+
+| Likho | Kya hoga |
+|---|---|
+| `haan` | saari pending listings Amazon pe |
+| `nahi SKU123` | wo listing mat daalo |
+| `optimize SKU123 750ml, 304 steel, 1 saal warranty` | naya content banao (facts optional) |
+| `audit SKU123` | score + kya galat hai |
+| `research steel water bottle` | top 20 keywords |
+| `status` / `help` | kya pending/live hai / commands |
+
+⏱ Robot har **15 min** (08:30–23:00 IST) channel padhta hai, isliye jawab 15 min tak mein aata hai (GitHub kabhi thoda late bhi karta hai). Sirf aapke (`DISCORD_OWNER_ID`) messages maane jaate hain.
+
+**Discord setup (ek baar, ~5 min):**
+1. discord.com/developers → New Application → **Bot** → Reset Token → copy → GitHub secret `DISCORD_BOT_TOKEN`
+2. Usi page pe **Message Content Intent** ON karo
+3. OAuth2 → URL Generator → `bot` tick → permissions: View Channel, Send Messages, Read Message History → link khol ke apne server mein add karo
+4. Discord Settings → Advanced → **Developer Mode** ON → channel pe right-click → Copy Channel ID → secret `DISCORD_CHANNEL_ID`
+5. Apne naam pe right-click → Copy User ID → secret `DISCORD_OWNER_ID`
+
+Discord secrets na hon to bot GitHub issue pe poochega (neeche).
+
+## GitHub issue se (Discord na ho to)
 1. Monday ko GitHub app mein issue aayega: **🛒 Amazon: N listings optimize — approval chahiye** (pehle/baad + score).
 2. Comment: **HAAN** (sab Amazon pe daal do) · **NAHI SKU123** (wo mat daalo) · **STATUS**.
 3. Turant chalana ho: GitHub → Actions → **amazon** → Run workflow → command `optimize`, arg = SKU.
