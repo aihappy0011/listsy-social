@@ -153,10 +153,11 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "failed",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "error": "/17841452464877076/media_publish: Application request limit reached"
   },
   {
     "id": "202612052100-festive-baskets",
