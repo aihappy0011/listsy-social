@@ -135,11 +135,13 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "failed",
+    "status": "rejected",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
     "autoApproved": true,
-    "error": "/17841452464877076/media_publish: Application request limit reached"
+    "error": "/17841452464877076/media_publish: Application request limit reached",
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612051700-india-post-ondc",
@@ -153,11 +155,13 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "failed",
+    "status": "rejected",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
     "autoApproved": true,
-    "error": "/17841452464877076/media_publish: Application request limit reached"
+    "error": "/17841452464877076/media_publish: Application request limit reached",
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612052100-festive-baskets",
@@ -171,11 +175,13 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "failed",
+    "status": "rejected",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
     "autoApproved": true,
-    "error": "/17841452464877076/media_publish: Application request limit reached"
+    "error": "/17841452464877076/media_publish: Application request limit reached",
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612060900-quick-commerce",
@@ -189,11 +195,13 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "failed",
+    "status": "rejected",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
     "autoApproved": true,
-    "error": "/17841452464877076/media_publish: Application request limit reached"
+    "error": "/17841452464877076/media_publish: Application request limit reached",
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612061700-creative-testing",
@@ -207,11 +215,13 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "failed",
+    "status": "rejected",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
     "autoApproved": true,
-    "error": "/17841452464877076/media_publish: Application request limit reached"
+    "error": "/17841452464877076/media_publish: Application request limit reached",
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612062100-ecommerce-rules-2027",
@@ -225,11 +235,13 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "failed",
+    "status": "rejected",
     "issue": 8,
     "pendingSince": "2026-12-04T04:44:39.422Z",
     "autoApproved": true,
-    "error": "/17841452464877076/media_publish: Application request limit reached"
+    "error": "/17841452464877076/media_publish: Application request limit reached",
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612070900-pre-listing-pricing",
@@ -243,10 +255,12 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "rejected",
     "issue": 9,
     "pendingSince": "2026-12-04T04:46:40.331Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612071700-hsn-finder",
@@ -260,10 +274,12 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "rejected",
     "issue": 9,
     "pendingSince": "2026-12-04T04:46:40.331Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612072100-product-storytelling",
@@ -277,10 +293,12 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "rejected",
     "issue": 9,
     "pendingSince": "2026-12-04T04:46:40.331Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612080900-billing",
@@ -294,10 +312,12 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "rejected",
     "issue": 9,
     "pendingSince": "2026-12-04T04:46:40.331Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   },
   {
     "id": "202612081700-14-day-trial",
@@ -311,9 +331,11 @@
       "5.jpg",
       "6.jpg"
     ],
-    "status": "approved",
+    "status": "rejected",
     "issue": 9,
     "pendingSince": "2026-12-04T04:46:40.331Z",
-    "autoApproved": true
+    "autoApproved": true,
+    "hold": true,
+    "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
   }
 ]
