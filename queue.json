@@ -337,5 +337,15 @@
     "autoApproved": true,
     "hold": true,
     "rejectedBy": "owner 2026-12-07: purani posts band, naye tool-story carousels banenge"
+  },
+  {
+    "id": "202612111700-sm-006",
+    "at": "2026-12-11T17:00:00+05:30",
+    "type": "reel",
+    "files": [
+      "reel.mp4"
+    ],
+    "status": "approved",
+    "note": "SM-006 founder HAAN 2026-12-10 (chat: Sab HAAN)"
   }
 ]
